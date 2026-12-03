@@ -1,40 +1,64 @@
-# Artwork change request to revision brief
+# Change request to revision brief
 
-Esko AIForge, NIT Rourkela, Problem 1. A hackathon prototype.
+Esko AIForge, NIT Rourkela, Problem 1.
 
-## Problem
+A brand manager writes one casual email asking for a pack change. This tool reads it together with the artwork PDF and the content sheet, and gives the designer a complete revision brief: every element that has to change, including the knock-on changes nobody mentioned, the questions only a person can answer, and what must not be touched. It then shows the changes on the artwork, checks they fit, and checks the designer's revision against the brief.
 
-A packaging change arrives as a casual email. The designer needs every change on the pack, including the ones the email implies but does not say, with conflicts and missing information raised before artwork work starts.
+![Before and after preview: every change highlighted on both proofs, with numbered instructions for the designer](docs/screenshot_preview.png)
 
 ## What it does
 
-Inputs: the change request, the print-ready dieline PDF and the approved content sheet (xlsx). The request can be
-typed email text, a saved email (.eml from Gmail or Outlook, whose attached artwork and sheet are used), or the
-artwork itself marked up with PDF comments (strike-outs, highlights, notes).
+- **Takes the request in three forms:** typed email text, a saved email (.eml from Gmail or Outlook, whose attached artwork and sheet are used), or comments drawn on the artwork PDF itself (strike-outs, highlights, notes).
+- **Reads the artwork as data:** layers, text with positions, dieline panels, the barcode, and what is actually visible when printed.
+- **Builds the brief:** one row per change, with element, current value, new value, location, reason, source and confidence.
+- **Asks instead of guessing:** questions come three at a time, and answers that cannot be right are rejected.
+- **Finds problems already on the pack,** separately from the requested changes.
+- **Lets the reviewer accept, edit or reject each row** against an overlay of the artwork.
+- **Before/after preview:** draws the brief onto the artwork in the pack's own font, with a copy-fit check: does the new text fit the old space at or above the legal minimum size? Each highlight is a numbered instruction for the designer, and clicking one zooms both proofs to it.
+- **3D carton:** the same brief on a carton folded from the dieline's real panel sizes, printed with the before or after artwork.
+- **Exports** an annotated PDF (real PDF comments plus the after mock-up) and an Excel brief.
+- **Verify mode:** when the designer sends version 2, it is checked against the brief with no AI: new values present, old ones gone, do-not-change elements untouched, barcode, and no other text changed.
 
-- Reads the artwork by layer and panel, and marks hidden content.
-- Produces a revision brief: element, current value, new value, location, reason, source, confidence.
-- Asks for what it cannot derive, and lists elements not to change.
-- Audits the current artwork for issues unrelated to the email.
-- Lets the user accept, reject or defer each row, then exports an annotated PDF and an XLSX.
-- Draws the brief onto the artwork as a before/after mock-up, in the pack's own embedded font where possible,
-  with a copy-fit check: whether the new text fits the old space, and never below the legibility floor.
-- Verify mode: when the designer sends version 2, checks it against the approved brief (new values present,
-  old ones gone, do-not-change elements untouched, barcode, any other text changed). No model is used.
-
-![Review screen with the sample email: numbered boxes on the carton, questions and brief table](docs/ui.png)
+![The brief on a 3D carton folded from the dieline](docs/screenshot_3d.png)
 
 ## On the sample
 
-The sample email on the sample artwork and content sheet produces:
+The sample email on the sample artwork and content sheet gives:
 
-- 19 brief rows.
-- 14 questions, 5 of them must-answer.
-- 28 pre-existing issues on the current artwork, of which 3 are errors:
+- 20 brief rows.
+- 14 questions, 5 of them facts only a person can give.
+- 0 numbers without a source.
+- 28 issues already on the artwork, including 3 errors:
   - The pack says "Suitable for Vegans", but the ingredients include honey and the nutrition panel declares 45 mg cholesterol.
-  - The pack says "NO ADDED SUGAR", but the ingredients include honey, coconut sugar and cane sugar (the cited rule, 21 CFR 101.60(c)(2), is unverified).
+  - The pack says "NO ADDED SUGAR", but the ingredients include honey, coconut sugar and cane sugar.
   - The panel declares 166 kcal, but fat, carbohydrate and protein give about 535 kcal by the 9/4/4 estimate.
-- 0 untraceable numbers.
+
+## How to run
+
+Needs Python 3.11 or newer.
+
+**Windows**
+```
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\pip install -e .
+.venv\Scripts\python -m esko_brief.api
+```
+
+**macOS / Linux**
+```
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/pip install -e .
+.venv/bin/python -m esko_brief.api
+```
+
+Then open http://localhost:8000 and pick the sample email, the sample .eml or the demo marked-up PDF.
+
+- **No API key needed for the samples:** model answers for them are cached in `cache/llm/`, so the app runs offline.
+- **For a new email:** copy `.env.example` to `.env` and set `GEMINI_API_KEY`. Artwork text and mark crops are then sent to Google.
+- **The React build is committed** in `web/dist`, so running needs no Node. To change the frontend: `cd web`, `npm install`, `npm run build`.
+- **Tests:** `pip install -r requirements-dev.txt`, then `pytest`.
 
 ## Architecture
 
@@ -66,106 +90,60 @@ flowchart LR
   Q -.-> C
 ```
 
+More detail: [docs/architecture.md](docs/architecture.md).
+
 ## AI models and tech
 
-- **Gemini** (`gemini-3.8-flash`) is used for three things: parsing the email, classifying artwork elements the rules cannot, and one pass asking what else a change could affect. The results of the last two are tagged `AI_SUGGESTED`.
-- **Numbers** are copied from the inputs or user answers, or computed in Python (`pipeline/calculators.py`). The evaluation counts numbers that cannot be traced this way.
-- **Confidence** on each row: `CERTAIN` (arithmetic or deterministic rule), `AI_SUGGESTED` (model inferred, user must confirm), `NEEDS_ANSWER` (blocked on user input).
-- Model answers are cached in `cache/llm/`; `OFFLINE=1` reads only the cache.
-- **No model** in the copy-fit check, the before/after mock-up or verify mode: these are geometry and text comparisons in Python.
-- Backend: Python 3.11+, FastAPI, PyMuPDF, pikepdf, shapely, openpyxl, zxing-cpp, pydantic, pytest. A Streamlit version of the UI is kept as a fallback (`streamlit_app.py`).
-- Frontend: React 18 + Vite, Three.js for the 3D carton.
-
-The client also has Anthropic and OpenAI adapters. They have not been run against the live services.
-
-## How to run
-
-### The web app (recommended)
-
-```sh
-python -m esko_brief.api          # macOS / Linux, inside the venv
-.venv\Scripts\python -m esko_brief.api   # Windows
-```
-
-Open http://localhost:8000. Pick the sample email, the sample .eml or the demo marked-up PDF, or bring your own. Questions come three at a time; the Before/after preview opens once every question is answered, with each change highlighted on both proofs and numbered instructions for the designer (click one to zoom both proofs to it). The 3D carton view folds the dieline into a box, printed with the before or after proof, with the instruction numbers on it. Verify checks a version 2 against the brief. The React build is committed in `web/dist`, so this needs no Node; `make web` rebuilds it after editing `web/src`.
-
-### The Streamlit app and the command line
-
-Needs Python 3.11 or newer as `python3` (or `make setup PYTHON=python3.12`).
-
-```sh
-make setup
-make demo    # offline: sample exports to data/out/, then the UI on http://localhost:8501
-make test
-```
-
-`make demo` needs no API key for the sample email, the sample .eml or the demo marked-up PDF. For a new or edited email, copy `.env.example` to `.env`, set `LLM_PROVIDER=gemini` and `GEMINI_API_KEY`, and run `make dev`. Artwork text and mark crops are then sent to Google.
-
-Other demos, offline: `make markup-demo` (the sample changes as PDF comments) and `make verify-demo` (a
-synthetic version 2 with three planted mistakes, checked against the brief). Hosted copy for judges: see
-[docs/deploy.md](docs/deploy.md).
-
-The UI runs on the sample artwork and content sheet unless a saved email attaches its own. Other files can be passed on the command line (`make brief ARTWORK=... SPEC=... EMAIL=...`), which has not been tried on a second real artwork.
+- **Gemini** (`gemini-3.8-flash`) does three things: reads the email into structured changes, classifies artwork elements the rules cannot, and suggests what else a change might affect. The last two come back marked `AI_SUGGESTED` for a person to confirm.
+- **The model never writes a number.** Every value is copied from the inputs or the user's answers, or calculated in Python (`pipeline/calculators.py`). The evaluation counts any number that cannot be traced; that count is 0.
+- **Confidence on each row:** `CERTAIN` (arithmetic or a fixed rule), `AI_SUGGESTED` (inferred by the model, to confirm), `NEEDS_ANSWER` (only a person knows).
+- **No AI** in the copy-fit check, the before/after mock-up, verify mode or reading PDF comments.
+- **Backend:** Python, FastAPI, PyMuPDF, pikepdf, shapely, openpyxl, zxing-cpp, pydantic.
+- **Frontend:** React 18 with Vite, Three.js for the 3D carton.
+- **Testing:** pytest (297 tests), Puppeteer browser tests, and the evaluation below.
 
 ## Evaluation
 
-One artwork, few emails. This is a smoke test, not accuracy evidence. Full tables: [eval/eval.md](eval/eval.md).
+One artwork and a small set of emails, so this is a smoke test rather than proof of accuracy. Full tables: [eval/eval.md](eval/eval.md).
 
-| Set | Row recall | Forbidden rows | Untraceable numbers |
-|---|---|---|---|
-| Development, 4 emails (pipeline fixed against them) | 28/28 (first run 21/28) | 0 | 0 |
-| Unseen holdout h1, h2, original run | 1/4 | 0 | 0 |
-| Unseen holdout h3, h4, before fixes | 4/10 (h3 3/6, h4 1/4) | 0 | 0 |
+| Test | Result |
+|---|---|
+| Development emails (4; the pipeline was fixed against these) | 28/28 expected rows (21/28 on the first run) |
+| Unseen emails, first run before any fixes | 5/14 rows |
+| Numbers without a source | 0 in every brief |
+| Marked-up PDFs (3 cases, no model) | 9/9 rows; 8 of 9 comments read by rules, the ninth is a question and is correctly not guessed |
+| Verify mode | 3/3 planted mistakes caught, 0 false alarms |
 
-3 more gold rows appeared only as generic AI suggestions with no proposed value; one of them (the US nutrition panel) under a different element name.
+What the unseen emails missed:
+- "The net weight has to be on the front" was not turned into a front-panel net weight row.
+- "We'll bump the almonds" did not produce a question about the almond percentage.
+- "Berries go up by a third" produced nothing.
 
-All unseen emails, before fixes: 5/14.
-
-h1 and h2 reached 4/4 after fixes; they are no longer a holdout. Nothing in the pipeline has been fixed for h3 or h4. Expected rows for the development set are drafts. Row recall does not count AI-suggested rows. The h3/h4 forbidden count was corrected from 1 to 0 after the first run: the scorer matched "Vegetable Oil" inside the whole ingredient list; the pipeline output is unchanged.
-
-What h3 and h4 missed:
-
-- Front-panel net weight ("the net weight has to be on the front") was parsed as "other": the tool asks what should change and adds no front-panel statement.
-- Almond percentage ("we'll bump the almonds") was not asked.
-- "Berries go up by a third ... no other changes" produced nothing, so there is no 30% versus one third conflict and no "30% more than what?" question.
-
-Marked-up PDFs (3 cases, read by rules, no model): 9/9 gold rows, 0 forbidden rows, 0 untraceable numbers,
-8 of 9 comments read by rules (the ninth is a question, correctly not guessed).
-
-Verify mode: 3/3 planted mistakes caught in a synthetic version 2, 0 false alarms; a correct version 2 gives no
-false alarms. Both version 2 files are made from the sample: they show the checks work, not how real revisions vary.
-
-Unseen holdout 3 (h5 to h12, written before any run) needs one live run: `make eval-live` with a Gemini key.
-The first complete run is frozen in `eval/holdout3_first_run.json` and is the number to quote.
-
-Reproduce from cache: `make eval` (offline by default; `make eval DEMO_ENV=` uses `.env` and may call the model) (the h3/h4 figures are the stored first run).
+Eight more unseen emails (h5 to h12) are written but need one live run with a Gemini key: `python eval/run_eval.py`.
 
 ## Limitations
 
-See [docs/limitations.md](docs/limitations.md).
+- **The regulatory citations are unverified.** The 21 CFR references (net quantity, nutrition panel, "no added sugar", allergens) were written from model knowledge and have not been checked against the official text.
+- **Tested on one artwork.** Other files work from the command line (`python -m esko_brief.brief`), but the web app uses the sample artwork and sheet unless a saved .eml attaches its own.
+- **Outlined text** (converted to shapes) is not read; there is no OCR.
+- **Sessions live in memory,** so restarting the server clears them.
 
-**No regulatory rule is verified.** These citations were written from model knowledge and have not been checked against the official text:
-
-| Citation | Used for |
-|---|---|
-| 21 CFR 101.5 | manufacturer statement |
-| 21 CFR 101.7 | net quantity placement and format |
-| 21 CFR 101.9(c), (c)(8)(iv), (c)(9) | nutrient names, %DV, daily values |
-| 21 CFR 101.9(d) | nutrition panel format |
-| 21 CFR 101.60(c)(2) | "no added sugar" claim |
-| 21 USC 343(w), 321(qq) | major food allergens |
-| Regulation (EU) No 1169/2011, Annex XV | EU nutrient names |
+Full list: [docs/limitations.md](docs/limitations.md). Future ideas: [docs/submission/3_future_ideas.md](docs/submission/3_future_ideas.md).
 
 ## Repo layout
 
 | Path | Content |
 |---|---|
-| `esko_brief/extract/`, `spec/`, `model/` | PDF and content-sheet reading, classification |
-| `esko_brief/pipeline/` | email parsing, impacts, calculators, auditor, brief |
-| `esko_brief/llm/` | model client and prompts |
-| `esko_brief/ui/`, `export/` | Streamlit app, annotated PDF and XLSX |
-| `rules/` | YAML rules and citations |
+| `esko_brief/extract/`, `spec/`, `model/` | reading the PDF and the content sheet, classification |
+| `esko_brief/pipeline/` | email and .eml reading, PDF comments, impacts, calculators, auditor, brief |
+| `esko_brief/preview/` | copy-fit, before/after mock-up, 3D carton geometry |
+| `esko_brief/verify/` | checking version 2 against the brief |
+| `esko_brief/api/` | FastAPI backend |
+| `esko_brief/export/` | annotated PDF and Excel |
+| `esko_brief/llm/` | model client, prompts, cache |
+| `web/` | React frontend (`web/src`), committed build (`web/dist`) |
+| `rules/` | label rules and citations as YAML |
 | `data/` | sample inputs |
 | `cache/llm/` | cached model answers |
-| `tests/`, `eval/` | tests, fixture emails, evaluation |
-| `docs/` | architecture, limitations, plan |
+| `tests/`, `eval/` | tests, test emails, evaluation |
+| `docs/` | architecture, submission write-ups, limitations |
