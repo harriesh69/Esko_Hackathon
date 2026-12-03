@@ -1,0 +1,58 @@
+# Content-sheet label -> canonical field key, and how it relates to the artwork.
+# `patterns`: regexes matched case-insensitively against the label cell (first match wins).
+# `artwork_kind`: the element kind this field describes on the artwork (null = not printed on the artwork).
+# `compare`: how the spec diff compares it:
+#   text          normalized text equality (whitespace, line breaks, quotes, case, trailing punctuation)
+#   ingredients   item-by-item (order, percentages, sub-items)
+#   quantity      parsed amount + unit
+#   servings      servings per container on the nutrition panel
+#   serving_size  serving size on the nutrition panel
+#   contains      normalized spec text must appear inside the artwork element(s) of that kind
+#   words_on_pdp  every word of the spec value appears on the principal display panel
+#   claims        each `;`-separated claim must appear in claim text / badges (marks: Phase 2 step B)
+#   barcode       Phase 1 barcode comparison
+#   none          not compared (kept as metadata)
+# `strip_prefix`: label prefix removed from both sides before comparing (e.g. "INGREDIENTS:").
+version: 1
+fields:
+  - {key: label_id, patterns: ['^label (identifier|id)\b'], artwork_kind: null, compare: none}
+  - {key: portions_selected, patterns: ['^portions? selected'], artwork_kind: null, compare: none}
+  - {key: status, patterns: ['^status$'], artwork_kind: null, compare: none}
+  - {key: last_edited_date, patterns: ['^last edited'], artwork_kind: null, compare: none}
+  - {key: last_published_date, patterns: ['^last published'], artwork_kind: null, compare: none}
+  - {key: region, patterns: ['^region'], artwork_kind: null, compare: none}
+  - {key: country, patterns: ['^country'], artwork_kind: null, compare: none}
+  - {key: product_name, patterns: ['^product name$'], artwork_kind: null, compare: none}
+  - {key: registration, patterns: ['^registration'], artwork_kind: null, compare: none}
+  - {key: bpn, patterns: ['^bpn$', '^base product'], artwork_kind: null, compare: none}
+  - {key: upc, patterns: ['\bupc\b', '\bbarcode\b', '\bgtin\b', '\bean\b'], artwork_kind: barcode, compare: barcode}
+  - {key: brand, patterns: ['^brand$'], artwork_kind: null, compare: none}
+  - {key: end_use, patterns: ['^end use'], artwork_kind: null, compare: none}
+  - {key: product_type, patterns: ['^product type'], artwork_kind: null, compare: none}
+  - {key: nutritive_sweetener, patterns: ['sweetener'], artwork_kind: null, compare: none}
+  - {key: operating_unit, patterns: ['^operating unit'], artwork_kind: null, compare: none}
+  - {key: process_type, patterns: ['^process type'], artwork_kind: null, compare: none}
+  - {key: product_notes, patterns: ['^notes$'], artwork_kind: null, compare: none}
+  - {key: languages, patterns: ['^language'], artwork_kind: null, compare: none}
+  - {key: legal_name, patterns: ['legal name', 'statement of identity'], artwork_kind: statement_of_identity, compare: words_on_pdp}
+  - {key: allergen_statement, patterns: ['^allergen'], artwork_kind: allergen, compare: text, strip_prefix: '^allergen(s| information)?\s*:\s*'}
+  - {key: storage, patterns: ['^storage'], artwork_kind: storage, compare: text}
+  - {key: ingredients, patterns: ['^ingredient'], artwork_kind: ingredients, compare: ingredients, strip_prefix: '^ingredients?\s*:\s*'}
+  - {key: marketing_copy, patterns: ['^marketing'], artwork_kind: marketing_copy, compare: text}
+  - {key: dietary, patterns: ['^dietary'], artwork_kind: dietary, compare: text, strip_prefix: '^dietary( information)?\s*:\s*'}
+  - {key: claims, patterns: ['claims', 'certification'], artwork_kind: claim_text, compare: claims}
+  - {key: manufacturer, patterns: ['manufacturer', 'produced by', 'distributed by', 'name and address'], artwork_kind: manufacturer, compare: text}
+  - {key: nutrition_panel_format, patterns: ['panel format'], artwork_kind: null, compare: none}
+  - {key: servings_per_container, patterns: ['servings? per (package|container)', 'number of servings'], artwork_kind: nutrition_panel_us, compare: servings}
+  - {key: net_quantity, patterns: ['net (weight|wt|contents|quantity)', 'package size'], artwork_kind: net_qty, compare: quantity}
+  - {key: serving_size, patterns: ['^serving size'], artwork_kind: nutrition_panel_us, compare: serving_size}
+  - {key: package_type, patterns: ['^package type'], artwork_kind: null, compare: none}
+  - {key: juice_declaration, patterns: ['juice'], artwork_kind: null, compare: none}
+  - {key: nutrition_panel_name, patterns: ['nutrition panel name'], artwork_kind: nutrition_panel_us, compare: contains}
+  - {key: nutrition_bottom_statement, patterns: ['bottom statement', 'footnote'], artwork_kind: nutrition_panel_us, compare: contains}
+  - {key: other_text, patterns: ['^other text'], artwork_kind: null, compare: none}
+  - {key: alcohol, patterns: ['alcohol', '\babv\b'], artwork_kind: null, compare: none}
+
+# Artwork element kinds a content sheet is expected to describe. If the sheet has no field for one of these,
+# the diff reports NOT_IN_SPEC for the artwork element.
+artwork_kinds_expected_in_spec: [ingredients, allergen, net_qty, nutrition_panel_us, manufacturer, storage, dietary, marketing_copy]

@@ -1,0 +1,100 @@
+[
+ {
+  "flags": {
+   "should flag '(?=.*no added sugar)(?=.*(honey|cane))'": true
+  },
+  "email": "h3",
+  "kinds_found": 0,
+  "kinds_expected": 0,
+  "extra_kinds": [],
+  "parsed_kinds": [
+   "ingredient_remove",
+   "ingredient_remove",
+   "other"
+  ],
+  "rows_found": 3,
+  "rows_expected": 6,
+  "missed_rows": [
+   "Ingredients [Almonds]",
+   "Allergen",
+   "Net quantity on principal display panel"
+  ],
+  "unexpected_rows": [
+   "Content sheet: ingredient list: (remove)",
+   "Content sheet: ingredient list: (remove)",
+   "Content sheet: nutritive sweetener: Honey"
+  ],
+  "ai_rows": [
+   "Nutrition strip eu: Update the nutritional values to reflect the revis",
+   "Allergen: Review and update the allergen information regardi",
+   "Claim badge: Verify whether the claim badge is appropriate."
+  ],
+  "forbidden_rows": [],
+  "missed_questions": [
+   "almond"
+  ],
+  "must_answer": 2,
+  "confirm_default": 2,
+  "untraceable": [],
+  "notes": [
+   "dropped suggestion for e028: element already has a row",
+   "email line 1 produced no change: \"Rest stays the same.\""
+  ],
+  "brief_rows": [
+   "CERTA Ingredients: Pecans: Pecans -> (remove)",
+   "CERTA Content sheet: ingredient list: Pecans -> (remove)",
+   "NEEDS Nutrition Facts values: current panel values -> TBD",
+   "CERTA Ingredients: Coconut Sugar: Coconut Sugar -> (remove)",
+   "CERTA Content sheet: ingredient list: Coconut Sugar -> (remove)",
+   "CERTA Content sheet: nutritive sweetener: Honey, Coconut Sugar -> Honey",
+   "AI_SU Nutrition strip eu: Calories 197kJ 46kcal 4% Fat 3.8g 4% Sat -> Update the nutritional values to reflect the revised recipe.",
+   "AI_SU Allergen: ALLERGEN INFORMATION: May Contain Almond -> Review and update the allergen information regarding pecans.",
+   "AI_SU Claim badge: NO ADDED SUGAR -> Verify whether the claim badge is appropriate."
+  ],
+  "rejected": []
+ },
+ {
+  "flags": {
+   "should flag 'no other changes'": true
+  },
+  "email": "h4",
+  "kinds_found": 0,
+  "kinds_expected": 0,
+  "extra_kinds": [],
+  "parsed_kinds": [
+   "copy_add"
+  ],
+  "rows_found": 1,
+  "rows_expected": 4,
+  "missed_rows": [
+   "Ingredients [berr]",
+   "Ingredient",
+   "Nutrition Facts"
+  ],
+  "unexpected_rows": [],
+  "ai_rows": [
+   "Ingredients: Update the ingredients list to reflect the increas",
+   "Nutrition strip eu: Recalculate and update the nutritional values.",
+   "Nutrition panel us: Update the nutrition facts panel with recalculated"
+  ],
+  "forbidden_rows": [],
+  "missed_questions": [
+   "(?=.*30)(?=.*(33|third))",
+   "more than what|compared (to|with)",
+   "nutrition"
+  ],
+  "must_answer": 1,
+  "confirm_default": 0,
+  "untraceable": [],
+  "notes": [
+   "email line 1 produced no change: \"R&D says berries go up by a third in the new recipe. can you get the brief going? no other changes pls\""
+  ],
+  "brief_rows": [
+   "NEEDS New copy: (none) -> Now with 30% more berries!",
+   "AI_SU Ingredients: INGREDIENTS: Organic Wholegrain Oat Flak -> Update the ingredients list to reflect the increased berry c",
+   "AI_SU Nutrition strip eu: Calories 197kJ 46kcal 4% Fat 3.8g 4% Sat -> Recalculate and update the nutritional values.",
+   "AI_SU Nutrition panel us: Nutrition Facts 8 servings per container -> Update the nutrition facts panel with recalculated values."
+  ],
+  "rejected": []
+ }
+]

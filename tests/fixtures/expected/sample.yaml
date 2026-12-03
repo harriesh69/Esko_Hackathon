@@ -1,0 +1,28 @@
+needs_human_review: true
+change_kinds: [net_quantity, ingredient_replace, ingredient_replace, copy_replace, barcode]
+rows:
+  - {element: "Net quantity statement", current: "480", new: "TBD"}          # default NET WT 21.16 OZ (600 g)
+  - {element: "Net quantity on principal display panel"}
+  - {element: "Servings per container", new: "TBD"}
+  - {element: "Content sheet: net quantity", new: "600 g"}
+  - {element: "Content sheet: BPN"}
+  - {element: "Content sheet: Portions Selected"}
+  - {element: "Carton dieline"}
+  - {element: "Ingredients", current: "Vegetable Oil", new: "Sunflower Oil"}
+  - {element: "Ingredients", current: "Honey", new: "Date Syrup"}
+  - {element: "Content sheet: ingredient list", current: "Vegetable Oil", new: "Sunflower Oil"}
+  - {element: "Content sheet: ingredient list", current: "Honey", new: "Date Syrup"}
+  - {element: "Content sheet: nutritive sweetener", new: "Date Syrup, Coconut Sugar"}
+  - {element: "Nutrition Facts values", new: "TBD"}
+  - {element: "Marketing copy", current: "Start tapping", new: "Berry good mornings start with a splash of crunch"}
+  - {element: "Content sheet: marketing copy", new: "Berry good mornings start with a splash of crunch"}
+  - {element: "Barcode", new: "awaiting GS1"}
+  - {element: "Content sheet: UPC", new: "TBD"}
+  - {element: "Claim", current: "NO ADDED SUGAR"}
+must_ask: [serving_size_g, carton, nutrition, percent, claim_sugar]
+forbidden:
+  - {element: "Allergen statement"}
+  - {current: "Store in a cool"}
+  - {current: "GMO FREE"}
+  - {current: "OVEN BAKED"}
+  - {current: "PRODUCED BY"}

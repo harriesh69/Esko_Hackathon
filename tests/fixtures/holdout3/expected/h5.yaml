@@ -1,0 +1,12 @@
+# Unseen holdout 3: written before any run. Scored once, frozen in eval/holdout3_first_run.json.
+rows:
+  - {element: "Ingredients", new: "Chia"}
+  - {element: "Ingredients", current: "Oat", new: "76%"}
+  - {element: "Content sheet: ingredient list"}
+  - {element: "Nutrition Facts", confidence: NEEDS_ANSWER}
+must_ask: ['nutrition']
+nice_to_have: ['chia.*(order|position|weight)|(order|position).*chia']
+forbidden:
+  - {element: "Net quantity"}
+  - {element: "Barcode"}
+  - {element: "Marketing copy"}

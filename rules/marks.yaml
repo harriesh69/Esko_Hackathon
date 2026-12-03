@@ -1,0 +1,17 @@
+# Generic candidate names offered to the vision step (rule: choose only if visibly matching). The content sheet's
+# brand and claim names are added at runtime. These are common packaging marks, not product-specific values.
+version: 1
+candidates:
+  - USDA Organic seal
+  - Certified Vegan (vegan.org)
+  - Vegan Society trademark
+  - Non-GMO Project Verified
+  - Certified Gluten-Free
+  - How2Recycle label
+  - recyclable paperboard mark
+  - Mobius recycling loop
+  - Kosher certification symbol
+  - Halal certification symbol
+  - Fairtrade mark
+  - brand logo
+  - packaging or software vendor logo

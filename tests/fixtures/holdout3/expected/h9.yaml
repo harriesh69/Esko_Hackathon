@@ -1,0 +1,8 @@
+rows:
+  - {element: "Product name", current: "BERRY CRUNCH", new: "TRIPLE BERRY CRUNCH"}
+must_ask: []
+forbidden:
+  - {element: "Ingredients"}
+  - {element: "Net quantity"}
+  - {element: "Barcode"}
+  - {element: "Nutrition Facts"}

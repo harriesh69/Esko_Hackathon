@@ -1,0 +1,1 @@
+{"model": "gemini-3.8-flash", "prompt_version": "parse_email.v1", "response": "{\n  \"changes\": [\n    {\n      \"kind\": \"copy_add\",\n      \"target\": null,\n      \"old_value\": null,\n      \"new_value\": \"Now with 30% more berries!\",\n      \"email_quote\": \"marketing want a flash on the front: \\\"Now with 30% more berries!\\\".\"\n    }\n  ]\n}"}

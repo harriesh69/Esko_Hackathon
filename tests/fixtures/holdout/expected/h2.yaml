@@ -1,0 +1,13 @@
+# Written from the user's wording. Holdout: the pipeline is not tuned to it.
+rows:
+  - {element: "Marketing copy", current: "Start tapping", new: "Crunch o'clock, every day"}
+  - {element: "Content sheet: marketing copy", new: "Crunch o'clock, every day"}
+nice_to_have: ['retract|withdr[ae]w|cancell?ed']   # a note that the weight change was retracted
+forbidden:
+  - {element: "Net quantity"}
+  - {element: "Content sheet: net quantity"}
+  - {element: "Servings"}
+  - {element: "Content sheet: BPN"}
+  - {element: "Content sheet: Portions Selected"}
+  - {element: "Carton"}
+must_ask: []

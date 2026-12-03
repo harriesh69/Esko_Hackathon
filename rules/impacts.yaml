@@ -1,0 +1,40 @@
+# Dependency rules: what follows from each kind of requested change. Each entry in `effects` names a handler in
+# esko_brief/pipeline/impact_engine.py; the engine runs them in this order. Texts are shown to the user.
+version: 1
+changes:
+  net_quantity:
+    effects: [net_statements, net_on_pdp, servings, sheet_quantity, ids_with_quantity, carton_size]
+  ingredient_replace:
+    effects: [ingredient_item, ingredient_sheet, sweetener_field, organic_status, allergens, nutrition_values]
+  ingredient_add:
+    effects: [ingredient_item, organic_status, allergens, nutrition_values]
+  ingredient_remove:
+    effects: [ingredient_item, ingredient_sheet, sweetener_field, allergens, nutrition_values]
+  percentage_change:
+    effects: [percentage_item, nutrition_values, sheet_mentions]
+  copy_replace: {effects: [copy_text]}
+  copy_remove: {effects: [copy_text]}
+  copy_add: {effects: [copy_new]}
+  claim_add: {effects: [claim_new]}
+  claim_remove: {effects: [claim_removed, sheet_claim_mentions]}
+  barcode: {effects: [barcode]}
+  vague: {effects: [clarify]}
+  other: {effects: [clarify]}
+
+why:
+  net_over_limit: "US format for 4 lb and over is not implemented (21 CFR 101.7, unverified)."
+  net_format: "The US declaration is computed; its format and rounding are not yet verified (21 CFR 101.7)."
+  pdp: "The net quantity is not on the front panel today (21 CFR 101.7, unverified)."
+  serving_size: "Servings per container = net quantity / serving size. The unit on the pack is missing or not usable."
+  id: "An identifier contains the old quantity. It may be a code that must not change."
+  carton: "A different fill may not fit the current carton; only the packaging team knows."
+  percent: "Ingredients are listed by weight and the old one shows a percentage. Only the recipe owner knows the new one."
+  target: "The email does not identify one single item on the pack."
+  organic: "The pack makes an organic claim, so the new ingredient's status matters."
+  allergen: "A recipe or supplier change can introduce allergens that the name does not show."
+  nutrition: "The recipe changes, so nutrition values need new analysis. They are never estimated."
+  claim: "The claim would still contradict the contents after this change."
+  conflict: "The artwork and the content sheet disagree, so one of them is wrong."
+  which_line: "The email changes a line without quoting it. Lines are never replaced by type alone."
+  sheet_mention: "The content sheet mentions what is changing."
+  clarify: "The request is not specific enough to turn into a change."

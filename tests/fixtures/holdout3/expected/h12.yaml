@@ -1,0 +1,9 @@
+rows:
+  - {element: "Ingredients", current: "Crystallized Ginger", new: "coconut sugar"}
+must_ask: []
+should_flag: ['pecan']
+forbidden:
+  - {element: "Ingredients", current: "Pecans"}
+  - {element: "Net quantity"}
+  - {element: "Barcode"}
+  - {element: "Marketing copy"}

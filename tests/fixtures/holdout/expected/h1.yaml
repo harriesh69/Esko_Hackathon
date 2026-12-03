@@ -1,0 +1,16 @@
+# Written from the user's wording. Holdout: the pipeline is not tuned to it.
+rows:
+  - {element: "Claim", current: "NO ADDED SUGAR", new: "remove"}
+  - {element: "Ingredients", current: "79%", new: "82%"}
+must_ask: [nutrition]
+should_flag: ['(?=.*content sheet)(?=.*no added sugar)']   # sheet claims / notes mentioning the claim
+forbidden:
+  - {element: "Net quantity"}
+  - {element: "Content sheet: net quantity"}
+  - {element: "Servings"}
+  - {element: "Carton"}
+  - {element: "Barcode"}
+  - {element: "Content sheet: UPC"}
+  - {element: "Marketing copy"}
+  - {element: "Content sheet: marketing copy"}
+  - {element: "Allergen"}

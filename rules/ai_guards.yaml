@@ -1,0 +1,27 @@
+# Sanity guards on AI_SUGGESTED text kinds. A suggestion is accepted only if the element's own text matches at
+# least one pattern for that kind; otherwise it stays UNCLASSIFIED with warning AI_SUGGESTION_REJECTED.
+# Patterns are Python regexes searched in the text with whitespace collapsed. Kinds not listed are not guarded.
+# These are plausibility checks only, not regulatory rules: passing a guard does not make a suggestion correct.
+version: 1
+
+guards:
+  manufacturer:
+    requires: producer cue or address
+    any_of:
+      - '(?i)\b(produced|manufactured|distributed|made|packed|imported|bottled)\b.{0,30}?\b(by|for)\b'
+      - '\b[A-Z]{2}\.?\s+\d{5}(-\d{4})?\b'                  # US state + ZIP
+      - '\b[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\b'             # UK postcode
+      - '(?i)\bp\.?\s?o\.?\s*box\s*\d+'
+      - '(?i)\b\d+[a-z]?,?\s+([\w.''-]+\s+){0,4}(street|st\.|road|rd\.|avenue|ave\.|boulevard|blvd|lane|drive)(?!\w)'
+  net_qty:
+    requires: number with a mass or volume unit
+    any_of:
+      - '(?i)\d+([.,]\d+)?\s*(fl\.?\s*oz|kg|mg|g|ml|cl|l|oz|lbs?|gal|pt|qt)\b'
+  ingredients:
+    requires: comma-separated list
+    any_of:
+      - '[^\W\d_][^,]*,\s*[^,]*[^\W\d_]'
+  allergen:
+    requires: the word "contain"
+    any_of:
+      - '(?i)\bcontain'

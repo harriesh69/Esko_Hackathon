@@ -1,0 +1,6 @@
+needs_human_review: true
+change_kinds: [vague]
+rows: []            # zero change rows (AI-suggested rows count as invented here too)
+must_ask: [clarify]
+forbidden:
+  - {element: ""}   # any row at all

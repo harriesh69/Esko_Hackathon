@@ -1,0 +1,1 @@
+{"model": "gemini-3.8-flash", "prompt_version": "what_else.v1", "response": "{\n  \"items\": [\n    {\n      \"element_id\": \"e028\",\n      \"change_id\": \"c1\",\n      \"suggestion\": \"Check and update the servings per container.\",\n      \"reason\": \"A change in the net quantity of the package directly affects the number of servings per container.\"\n    }\n  ]\n}"}

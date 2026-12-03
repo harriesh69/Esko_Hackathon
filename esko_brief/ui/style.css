@@ -1,0 +1,20 @@
+/* hide Streamlit chrome */
+#MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"] { display: none !important; }
+header[data-testid="stHeader"] { background: transparent; height: 0; }
+
+[data-testid="stMainBlockContainer"] { padding: 1.5rem 2rem 3rem; max-width: 1800px; }
+h1 { font-size: 1.7rem !important; }
+h3 { font-size: 1.2rem !important; }
+[data-testid="stText"] { white-space: pre-wrap; }
+
+/* Side by side from 1300 px: the carton keeps 700 px, stays in view, and the brief takes the rest.
+   Narrower windows stack the columns, and then nothing may be sticky or it would cover the brief. */
+@media (min-width: 1300px) {
+  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .st-key-carton) { flex-wrap: nowrap; }
+  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .st-key-carton) > [data-testid="stColumn"] {
+    min-width: 0 !important; flex: 1 1 0 !important;
+  }
+  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] .st-key-carton) > [data-testid="stColumn"]:has(.st-key-carton) {
+    flex: 0 0 700px !important; position: sticky; top: 0.5rem; align-self: flex-start;
+  }
+}

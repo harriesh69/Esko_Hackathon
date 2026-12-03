@@ -1,0 +1,36 @@
+# Auditor checks. `basis` decides the severity:
+#   logic       deterministic logic / arithmetic contradiction            -> ERROR
+#   regulatory  rests on a regulatory rule: WARNING while verified: false; `severity` applies once verified
+#   judgement   depends on a heuristic                                    -> WARNING
+#   comparison  artwork vs content sheet                                  -> REVIEW
+# Any check is REVIEW when its evidence is AI-suggested, ambiguous or unclassified, or an input is assumed.
+# No citation here has been checked against the official text.
+version: 1
+
+tolerances:
+  atwater_pct: 20          # printed kcal vs 9/4/4 estimate
+  serving_math_pct: 5      # serving size x servings vs net quantity
+  percent_dv_points: 1     # printed %DV vs recomputed, rounded to a whole number
+  net_qty_units_pct: 1     # metric vs US declaration
+  nutrient_order_g: 0.5    # slack for label rounding
+
+us_country: '^\s*(us|usa|u\.s\.a?\.?|united states( of america)?)\s*$'
+address:
+  state_zip: '\b[A-Z]{2}\.?\s+\d{5}(-\d{4})?\b'
+  city_state: '[A-Za-z][A-Za-z .''-]+,\s*[A-Z]{2}\b'
+
+checks:
+  claim_vegan:          {title: "Vegan claim contradicts the contents", basis: logic, cfr: null, verified: false}
+  claim_sugar:          {title: "No-added-sugar declaration contradicts the ingredients", basis: logic, cfr: "21 CFR 101.60(c)(2)", verified: false}
+  allergen_may_contain: {title: "Ingredient allergen declared only as 'may contain'", basis: regulatory, severity: ERROR, cfr: "21 USC 343(w)", verified: false}
+  nutrient_order:       {title: "Nutrient values contradict each other", basis: logic, cfr: null, verified: false}
+  calories:             {title: "Calories do not match fat, carbohydrate and protein", basis: logic, cfr: null, verified: false}
+  serving_math:         {title: "Serving size x servings does not match net quantity", basis: logic, cfr: null, verified: false}
+  net_qty_agreement:    {title: "Metric and US net quantities disagree", basis: logic, cfr: null, verified: false}
+  barcode_mismatch:     {title: "Barcode differs from the content sheet", basis: logic, cfr: null, verified: false}
+  percent_dv:           {title: "%DV does not match the amount", basis: regulatory, severity: ERROR, cfr: "21 CFR 101.9(c)", verified: false}
+  net_qty_pdp:          {title: "Net quantity statement on the principal display panel", basis: regulatory, severity: ERROR, cfr: "21 CFR 101.7", verified: false}
+  manufacturer:         {title: "Manufacturer / distributor statement incomplete", basis: regulatory, severity: ERROR, cfr: "21 CFR 101.5", verified: false}
+  foreign_format:       {title: "Foreign-format nutrition element on a US pack", basis: regulatory, severity: ERROR, cfr: "21 CFR 101.9(d)", verified: false}
+  hidden_content:       {title: "Hidden content in the artwork file", basis: judgement, cfr: null, verified: false}
+  spec_diff:            {title: "Artwork differs from the content sheet", basis: comparison, cfr: null, verified: false}

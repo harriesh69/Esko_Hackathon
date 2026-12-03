@@ -1,0 +1,19 @@
+# FDA Daily Values for adults and children 4 years and older.
+# NOT verified against the official text: check every number and citation on eCFR before setting verified: true.
+version: 1
+verified: false
+daily_values:
+  # Daily Reference Values, 21 CFR 101.9(c)(9)
+  total_fat:          {value: 78,   unit: g,   cfr: "21 CFR 101.9(c)(9)"}
+  saturated_fat:      {value: 20,   unit: g,   cfr: "21 CFR 101.9(c)(9)"}
+  cholesterol:        {value: 300,  unit: mg,  cfr: "21 CFR 101.9(c)(9)"}
+  sodium:             {value: 2300, unit: mg,  cfr: "21 CFR 101.9(c)(9)"}
+  total_carbohydrate: {value: 275,  unit: g,   cfr: "21 CFR 101.9(c)(9)"}
+  dietary_fiber:      {value: 28,   unit: g,   cfr: "21 CFR 101.9(c)(9)"}
+  added_sugars:       {value: 50,   unit: g,   cfr: "21 CFR 101.9(c)(9)"}
+  protein:            {value: 50,   unit: g,   cfr: "21 CFR 101.9(c)(9)"}
+  # Reference Daily Intakes, 21 CFR 101.9(c)(8)(iv)
+  vitamin_d:          {value: 20,   unit: mcg, cfr: "21 CFR 101.9(c)(8)(iv)"}
+  calcium:            {value: 1300, unit: mg,  cfr: "21 CFR 101.9(c)(8)(iv)"}
+  iron:               {value: 18,   unit: mg,  cfr: "21 CFR 101.9(c)(8)(iv)"}
+  potassium:          {value: 4700, unit: mg,  cfr: "21 CFR 101.9(c)(8)(iv)"}

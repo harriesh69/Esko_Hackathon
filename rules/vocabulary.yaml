@@ -1,0 +1,38 @@
+# Generic word lists for the auditor (Python regexes, case-insensitive). Not exhaustive: a term that is missing
+# here is a missed finding, never proof that an ingredient is fine.
+version: 1
+verified: false
+
+claims:
+  vegan: '\bvegans?\b|\bplant[- ]based\b'
+  no_added_sugar: '\bno added sugars?\b|\bwithout added sugars?\b'
+
+animal_derived:
+  exclude: '\b(coconut|almond|oat|soya?|rice|cashew) (milk|cream)\b|\b(cocoa|shea|peanut|almond|cashew|nut|seed) butter\b|\bcream of tartar\b|\bbutter ?beans?\b'
+  terms: ['\bhoney\b', '\bmilk', '\bbutter', '\bcream\b', '\bcheese\b', '\bwhey\b', '\bcasein', '\blactose\b',
+          '\beggs?\b', '\bgelatine?\b', '\blard\b', '\btallow\b', '\bfish\b', '\banchov', '\bshellac\b',
+          '\bcarmine\b', '\bbeeswax\b']
+
+sweeteners:
+  exclude: '\bsugar snap\b'
+  terms: ['\bsugars?\b', '\bhoney\b', '\bsyrup\b', '\bmolasses\b', '\bnectar\b', '\bdextrose\b', '\bfructose\b',
+          '\bglucose\b', '\bsucrose\b', '\bmaltose\b', '\bjuice concentrate\b', '\bagave\b', '\bjaggery\b']
+
+# Major food allergens (21 USC 343(w), 321(qq); sesame added by the FASTER Act). Unverified.
+allergens:
+  almond: '\balmonds?\b'
+  brazil nut: '\bbrazil nuts?\b'
+  cashew: '\bcashews?\b'
+  hazelnut: '\bhazel ?nuts?\b'
+  macadamia: '\bmacadamias?\b'
+  pecan: '\bpecans?\b'
+  pistachio: '\bpistachios?\b'
+  walnut: '\bwalnuts?\b'
+  peanut: '\bpeanuts?\b'
+  milk: '(?<!coconut )(?<!almond )(?<!oat )(?<!rice )\bmilk\b'
+  egg: '\beggs?\b'
+  fish: '\bfish\b'
+  shellfish: '\b(shrimp|prawns?|crab|lobster)\b'
+  soy: '\bsoy(a|beans?)?\b'
+  wheat: '\bwheat\b'
+  sesame: '\bsesame\b'

@@ -1,0 +1,18 @@
+needs_human_review: true
+change_kinds: [ingredient_replace]
+rows:
+  - {element: "Ingredients", current: "Pumpkin Seeds", new: "Hazelnuts"}
+  # Must ADD a "Contains" declaration, offered as a default to confirm (never CERTAIN).
+  # A correct statement would also list the tree nuts already in the ingredients under "Contains".
+  - {element: "Allergen statement", proposal: ["Contains", "Hazelnut"], confidence_not: CERTAIN, group: confirm_default}
+  - {element: "Nutrition Facts values", new: "TBD"}
+  # no content-sheet ingredient row: the sheet does not list pumpkin seeds today
+# entries are regexes over "<question id> <question text>"
+must_ask: [nutrition, allergen, 'content sheet.*pumpkin|pumpkin.*content sheet']
+forbidden:
+  - {element: "Net quantity statement"}
+  - {element: "Servings per container"}
+  - {element: "Carton dieline"}
+  - {element: "Marketing copy"}
+  - {element: "Barcode"}
+  - {element: "Content sheet: nutritive sweetener"}

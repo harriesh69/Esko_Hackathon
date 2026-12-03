@@ -1,0 +1,104 @@
+[
+ {
+  "email": "allergen_swap",
+  "kinds_found": 1,
+  "kinds_expected": 1,
+  "extra_kinds": [],
+  "rows_found": 2,
+  "rows_expected": 3,
+  "missed_rows": [
+   "Allergen statement"
+  ],
+  "unexpected_rows": [
+   "Allergen statement: TBD"
+  ],
+  "ai_rows": [
+   "Nutrition strip eu: Review and update the EU nutrition values."
+  ],
+  "forbidden_rows": [],
+  "missed_questions": [
+   "content sheet.*pumpkin|pumpkin.*content sheet"
+  ],
+  "must_answer": 2,
+  "confirm_default": 1,
+  "untraceable": [],
+  "notes": [
+   "dropped suggestion for e011: element already has a row",
+   "dropped suggestion for e028: element already has a row"
+  ]
+ },
+ {
+  "email": "sample",
+  "kinds_found": 5,
+  "kinds_expected": 5,
+  "extra_kinds": [],
+  "rows_found": 17,
+  "rows_expected": 18,
+  "missed_rows": [
+   "Content sheet: ingredient list [Vegetable Oil]"
+  ],
+  "unexpected_rows": [],
+  "ai_rows": [
+   "Nutrition strip eu: Check and update the nutritional values shown on t"
+  ],
+  "forbidden_rows": [],
+  "missed_questions": [],
+  "must_answer": 5,
+  "confirm_default": 9,
+  "untraceable": [],
+  "notes": [
+   "dropped suggestion for e028: element already has a row",
+   "dropped suggestion for e032: element already has a row"
+  ]
+ },
+ {
+  "email": "vague",
+  "kinds_found": 1,
+  "kinds_expected": 1,
+  "extra_kinds": [],
+  "rows_found": 0,
+  "rows_expected": 0,
+  "missed_rows": [],
+  "unexpected_rows": [],
+  "ai_rows": [],
+  "forbidden_rows": [],
+  "missed_questions": [],
+  "must_answer": 1,
+  "confirm_default": 0,
+  "untraceable": [],
+  "notes": [
+   "email line 1 produced no change: \"Hello team, sales say shoppers want something better for them.\"",
+   "email line 2 produced no change: \"Let me know what you think.\""
+  ]
+ },
+ {
+  "email": "weight_only",
+  "kinds_found": 1,
+  "kinds_expected": 1,
+  "extra_kinds": [],
+  "rows_found": 2,
+  "rows_expected": 7,
+  "missed_rows": [
+   "Net quantity statement [480]",
+   "Net quantity on principal display panel",
+   "Content sheet: net quantity",
+   "Content sheet: BPN",
+   "Content sheet: Portions Selected"
+  ],
+  "unexpected_rows": [
+   "Net quantity statement: TBD",
+   "Net quantity on principal display panel: TBD",
+   "Content sheet: net quantity: 14 oz"
+  ],
+  "ai_rows": [],
+  "forbidden_rows": [],
+  "missed_questions": [],
+  "must_answer": 2,
+  "confirm_default": 2,
+  "untraceable": [],
+  "notes": [
+   "dropped suggestion for e028: element already has a row",
+   "email line 1 produced no change: \"Everything else stays exactly as it is.\""
+  ]
+ }
+]

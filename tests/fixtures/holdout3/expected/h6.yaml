@@ -1,0 +1,9 @@
+rows:
+  - {element: "Claim", current: "NO ADDED SUGAR", new: "remov"}
+must_ask: []
+forbidden:
+  - {element: "Ingredients"}
+  - {element: "Net quantity"}
+  - {element: "Barcode"}
+  - {element: "Nutrition Facts"}
+  - {element: "Marketing copy"}

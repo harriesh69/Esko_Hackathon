@@ -1,0 +1,12 @@
+rows:
+  - {element: "Net quantity statement", current: "480", proposal: ["400"]}
+  - {element: "Net quantity on principal display panel"}
+  - {element: "Servings per container", confidence: NEEDS_ANSWER}
+  - {element: "Content sheet: net quantity", new: "400"}
+  - {element: "Carton", confidence: NEEDS_ANSWER}
+must_ask: ['serving|carton']
+nice_to_have: ['gtin|barcode']
+forbidden:
+  - {element: "Ingredients"}
+  - {element: "Marketing copy"}
+  - {element: "Nutrition Facts"}

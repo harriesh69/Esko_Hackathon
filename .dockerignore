@@ -1,0 +1,8 @@
+.env
+.venv
+.git
+.streamlit/secrets.toml
+web/node_modules
+data/out
+**/__pycache__
+*.egg-info

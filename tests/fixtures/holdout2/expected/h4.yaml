@@ -1,0 +1,15 @@
+# Gold rows written by the user. Unseen holdout: scored before any fix.
+rows:
+  - {element: "", new: "Now with 30% more berries"}
+  - {element: "Ingredients", current: "berr", confidence: NEEDS_ANSWER}
+  - {element: "Ingredient", new: "order", confidence: AI_SUGGESTED}
+  - {element: "Nutrition Facts", confidence: NEEDS_ANSWER}
+must_ask: ['(?=.*30)(?=.*(33|third))', 'more than what|compared (to|with)', 'nutrition']
+should_flag: ['no other changes']
+forbidden:
+  - {element: "Net quantity"}
+  - {element: "Content sheet: net quantity"}
+  - {element: "Servings"}
+  - {element: "Carton"}
+  - {element: "Ingredients", current: "Vegetable Oil"}
+  - {element: "Content sheet: nutritive sweetener"}

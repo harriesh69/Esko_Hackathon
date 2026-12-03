@@ -1,0 +1,7 @@
+rows:
+  - {element: "Claim", confidence_not: CERTAIN}
+must_ask: ['protein']
+forbidden:
+  - {element: "Ingredients"}
+  - {element: "Net quantity"}
+  - {element: "Barcode"}

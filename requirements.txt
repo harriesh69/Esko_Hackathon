@@ -1,0 +1,18 @@
+# Runtime dependencies. Source of truth is pyproject.toml; keep in sync.
+pymupdf>=1.24
+pikepdf>=9
+shapely>=2
+openpyxl>=3.1
+pydantic>=2.7
+pyyaml>=6
+python-dotenv>=1
+zxing-cpp>=2.2
+numpy>=1.26
+pillow>=10
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+anthropic>=0.40
+openai>=1.40
+google-genai>=1.0
+streamlit>=1.50

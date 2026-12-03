@@ -1,0 +1,18 @@
+# Sample-specific values that must never appear in esko_brief/ (CLAUDE.md rule 4).
+# Case-insensitive substring match. Add terms as new sample facts are discovered.
+dancing fish
+dancingfish
+granola
+berry
+480
+600 g
+600g
+honey
+date syrup
+sunflower oil
+tail fins
+splash of crunch
+DF-GRAN
+DF-BERRY
+20000 00003
+200000000036

@@ -1,0 +1,42 @@
+# Layer (OCG) name -> role.
+# Patterns are Python regexes, matched case-insensitively against the OCG name. First match wins, so order matters.
+# These are standard Esko DeskPack / ArtiosCAD dieline layer names, not product-specific values.
+# Roles:
+#   artwork       printed design content
+#   cut, crease   dieline geometry used to build panels
+#   glue          glue area geometry
+#   barcode_area  barcode placeholder / position box
+#   structural    any other non-printing dieline / production layer (dimensions, bleed, coating, labels, ...)
+# An OCG whose name matches nothing takes the role of its nearest matched ancestor in the content nesting;
+# if none matches either, it falls back to `default_role` and the extractor emits UNKNOWN_LAYER_ROLE.
+version: 1
+default_role: artwork
+roles:
+  - role: barcode_area
+    patterns: ['^upc\b', '^ean\b', 'barcode']
+  - role: structural
+    patterns: ['^glue ?code']
+  - role: cut
+    patterns: ['^cut$', '^cutting$', '^die ?cut', '^cut ?line']
+  - role: crease
+    patterns: ['^crease$', '^creasing$', '^fold ?line', '^score$']
+  - role: glue
+    patterns: ['^glue$', '^glue ?area', '^glue ?flap']
+  - role: structural
+    patterns:
+      - 'bleed'
+      - 'coating'
+      - 'dimension'
+      - 'artwork ?panel'
+      - 'inkfree'
+      - '3d ?assist'
+      - '^other$'
+      - '^main design$'
+      - '\.ard$'
+      - 'die ?line'
+      - 'perforat'
+      - 'varnish ?free'
+      - 'safety'
+      - 'technical'
+  - role: artwork
+    patterns: ['^design$', '^artwork$', '^art$', 'graphic', '^text$', '^images?$', 'background', '^layer ?\d*$']

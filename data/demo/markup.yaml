@@ -1,0 +1,9 @@
+# The demo marked-up artwork: the sample email's changes written as PDF comments, the way a brand manager
+# marks up a proof. Built on the fly from data/artwork.pdf (python -m esko_brief.markup --demo).
+author: Meera (brand team)
+comments:
+  - {type: strike-out, text: "480g", comment: "600 g"}
+  - {type: highlight, text: "Vegetable Oil (Rapeseed and Sunflower in varying proportions)", comment: "replace with Sunflower Oil"}
+  - {type: strike-out, text: "Honey (1%)", comment: "Date Syrup"}
+  - {type: strike-out, text: "Start tapping, swishing", comment: "Berry good mornings start with a splash of crunch"}
+  - {type: note, text: "NO ADDED SUGAR", comment: "Is this claim still OK with date syrup? Check with regulatory."}

@@ -1,0 +1,1 @@
+{"model": "gemini-3.8-flash", "prompt_version": "parse_email.v1", "response": "{\"changes\":[{\"kind\":\"net_quantity\",\"target\":null,\"old_value\":null,\"new_value\":\"14 oz\",\"email_quote\":\"Berry Crunch is going down to 14 oz from the next run.\"}]}"}

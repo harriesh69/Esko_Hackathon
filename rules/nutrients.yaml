@@ -1,0 +1,26 @@
+# Nutrient label -> canonical key. Patterns are matched case-insensitively against the printed label
+# (with a leading "of which" / "incl." removed). First match wins, so specific names come before general ones.
+# US names follow the Nutrition Facts label (21 CFR 101.9(c)); EU names follow Regulation (EU) No 1169/2011
+# Annex XV. These references are NOT verified against the official text.
+version: 1
+cfr_ref: "21 CFR 101.9(c)"
+eu_ref: "Regulation (EU) No 1169/2011, Annex XV"
+verified: false
+nutrients:
+  - {key: energy_kcal, patterns: ['^calories$', '^energy \(kcal\)$']}
+  - {key: energy_kj, patterns: ['^energy \(kj\)$']}
+  - {key: saturated_fat, patterns: ['^sat(urated)?\.? fat$', '^saturates$']}
+  - {key: trans_fat, patterns: ['^trans fat$']}
+  - {key: total_fat, patterns: ['^total fat$', '^fat$']}
+  - {key: cholesterol, patterns: ['^cholesterol$']}
+  - {key: sodium, patterns: ['^sodium$']}
+  - {key: salt, patterns: ['^salt$']}
+  - {key: dietary_fiber, patterns: ['^dietary fib(er|re)$', '^fib(er|re)$']}
+  - {key: added_sugars, patterns: ['^added sugars?$']}
+  - {key: total_sugars, patterns: ['^total sugars$', '^sugars$']}
+  - {key: total_carbohydrate, patterns: ['^total carb(ohydrate)?s?\.?$', '^carbohydrates?$']}
+  - {key: protein, patterns: ['^protein$']}
+  - {key: vitamin_d, patterns: ['^vit(amin)?\.? d$']}
+  - {key: calcium, patterns: ['^calcium$']}
+  - {key: iron, patterns: ['^iron$']}
+  - {key: potassium, patterns: ['^potassium$']}

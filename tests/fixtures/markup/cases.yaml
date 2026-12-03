@@ -1,0 +1,37 @@
+# Marked-up artwork cases: comments added to data/artwork.pdf, scored like an email. Read by rules: no model.
+m1_demo:
+  comments_from: data/demo/markup.yaml
+  rows:
+    - {element: "Marketing copy", new: "Berry good mornings"}
+    - {element: "Ingredients", current: "Vegetable Oil", new: "Sunflower Oil"}
+    - {element: "Ingredients", current: "Honey", new: "Date Syrup"}
+    - {element: "Net quantity statement", current: "480g"}
+    - {element: "Nutrition Facts", confidence: NEEDS_ANSWER}
+  must_ask: ['nutrition', 'date syrup']
+  not_understood: 1
+  forbidden:
+    - {element: "Barcode"}
+m2_removals:
+  comments:
+    - {type: strike-out, text: "NO ADDED SUGAR", comment: ""}
+    - {type: strike-out, text: "Pecans", comment: "delete"}
+  rows:
+    - {element: "Claim", current: "NO ADDED SUGAR", new: "remov"}
+    - {element: "Ingredients", current: "Pecans", new: "remov"}
+  must_ask: []
+  not_understood: 0
+  forbidden:
+    - {element: "Net quantity"}
+    - {element: "Marketing copy"}
+m3_percentage_and_copy:
+  comments:
+    - {type: strike-out, text: "(79%)", comment: "76%"}
+    - {type: highlight, text: "OVEN BAKED", comment: "replace with SLOW BAKED"}
+  rows:
+    - {element: "Ingredients", current: "Oat", new: "76%"}
+    - {element: "", current: "OVEN BAKED", new: "SLOW BAKED"}
+  must_ask: []
+  not_understood: 0
+  forbidden:
+    - {element: "Net quantity"}
+    - {element: "Barcode"}

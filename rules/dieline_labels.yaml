@@ -1,0 +1,21 @@
+# Text printed by the dieline (structural layers) -> dieline_kind.
+# Patterns are Python regexes, matched case-insensitively against one whitespace-normalized text line. First match wins.
+# These are generic dieline conventions, not product-specific values.
+version: 1
+labels:
+  - kind: pdp
+    pattern: '^principal\s+display\s+panel$'
+  - kind: panel_name
+    # group 1 = the panel word used for naming
+    pattern: '^(front|back|left|right|top|bottom|side|end|base|lid)\s+panel$'
+  - kind: orientation
+    pattern: '^(art\s+)?orientation$'
+  - kind: copy_free
+    pattern: '^copy\s*free$'
+  - kind: glue_code
+    pattern: '^gl\d+$'
+  - kind: ard_code
+    # ArtiosCAD-style construction code strings (meaning not verified)
+    pattern: '^\d+,\d+M\d+S\d+I\d+O\d+'
+  - kind: dimension
+    pattern: '^\d+(?:[.,]\d+)?$'

@@ -1,0 +1,10 @@
+rows:
+  - {element: "Ingredients", new: "Sesame"}
+  - {element: "Allergen"}
+  - {element: "Nutrition Facts", confidence: NEEDS_ANSWER}
+must_ask: ['nutrition']
+should_flag: ['sesame']
+forbidden:
+  - {element: "Net quantity"}
+  - {element: "Barcode"}
+  - {element: "Marketing copy"}

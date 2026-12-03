@@ -1,0 +1,72 @@
+[
+ {
+  "flags": {
+   "should flag '(?=.*content sheet)(?=.*no added sugar)'": false
+  },
+  "email": "h1",
+  "kinds_found": 0,
+  "kinds_expected": 0,
+  "extra_kinds": [],
+  "parsed_kinds": [
+   "claim_remove",
+   "other"
+  ],
+  "rows_found": 1,
+  "rows_expected": 2,
+  "missed_rows": [
+   "Ingredients [79%]"
+  ],
+  "unexpected_rows": [],
+  "ai_rows": [
+   "Ingredients: Update the oat flakes percentage to 82%.",
+   "Nutrition strip eu: Review and update the nutrition values.",
+   "Nutrition panel us: Review and recalculate the Nutrition Facts panel v"
+  ],
+  "forbidden_rows": [],
+  "missed_questions": [
+   "nutrition"
+  ],
+  "must_answer": 1,
+  "confirm_default": 0,
+  "untraceable": [],
+  "notes": [],
+  "brief_rows": [
+   "CERTA Claim: NO ADDED SUGAR -> (remove)",
+   "AI_SU Ingredients: INGREDIENTS: Organic Wholegrain Oat Flak -> Update the oat flakes percentage to 82%.",
+   "AI_SU Nutrition strip eu: Calories 197kJ 46kcal 4% Fat 3.8g 4% Sat -> Review and update the nutrition values.",
+   "AI_SU Nutrition panel us: Nutrition Facts 8 servings per container -> Review and recalculate the Nutrition Facts panel values."
+  ],
+  "rejected": []
+ },
+ {
+  "flags": {
+   "nice to have 'retract|withdr[ae]w|cancell?ed'": false
+  },
+  "email": "h2",
+  "kinds_found": 0,
+  "kinds_expected": 0,
+  "extra_kinds": [],
+  "parsed_kinds": [],
+  "rows_found": 0,
+  "rows_expected": 2,
+  "missed_rows": [
+   "Marketing copy [Start tapping]",
+   "Content sheet: marketing copy"
+  ],
+  "unexpected_rows": [],
+  "ai_rows": [],
+  "forbidden_rows": [],
+  "missed_questions": [],
+  "must_answer": 1,
+  "confirm_default": 0,
+  "untraceable": [],
+  "notes": [
+   "email line 1 produced no change: \"Let's move to 500g.\"",
+   "email line 2 produced no change: \"Actually scratch that, keep the weight as is.\""
+  ],
+  "brief_rows": [],
+  "rejected": [
+   "Just change the tagline to 'Crunch o'clock, every day'. (a copy_replace request needs old_value)"
+  ]
+ }
+]

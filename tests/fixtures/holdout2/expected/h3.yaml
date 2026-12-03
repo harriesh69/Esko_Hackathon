@@ -1,0 +1,20 @@
+# Gold rows written by the user. Unseen holdout: scored before any fix.
+rows:
+  - {element: "Ingredients", current: "Pecans", new: "remov", confidence: CERTAIN}
+  - {element: "Ingredients", current: "Almonds", confidence: NEEDS_ANSWER}
+  - {element: "Ingredients", current: "Coconut Sugar", new: "remov", confidence: CERTAIN}
+  - {element: "Allergen", confidence: NEEDS_ANSWER}
+  - {element: "Nutrition Facts", confidence: NEEDS_ANSWER}
+  - {element: "Net quantity on principal display panel", proposal: ["NET WT 16.93 OZ (1 LB 0.93 OZ) 480 g"]}
+must_ask: ['pecan', 'almond', 'nutrition']
+should_flag: ['(?=.*no added sugar)(?=.*(honey|cane))']
+forbidden:
+  - {element: "Net quantity statement"}
+  - {element: "Content sheet: net quantity"}
+  - {element: "Servings"}
+  - {element: "Carton"}
+  - {element: "Barcode"}
+  - {element: "Content sheet: UPC"}
+  - {element: "Marketing copy"}
+  - {element: "Content sheet: marketing copy"}
+  - {element: "Ingredients", current: "Vegetable Oil"}

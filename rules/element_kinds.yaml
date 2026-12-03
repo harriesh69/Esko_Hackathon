@@ -1,0 +1,53 @@
+# Text-pattern rules that classify artwork text elements WITHOUT the content sheet.
+# The content sheet only confirms (rule `spec_match:<key>`); text that differs from the sheet must still be
+# classified here so the spec diff can pair it (DIFF, not NOT_ON_ARTWORK).
+#
+# Matched against the element's normalized text (lowercase, single spaces). First rule that matches wins.
+# Optional conditions:
+#   min_words / max_words      word count bounds
+#   min_font_ratio             element font size / median artwork font size on the same panel
+#   min_hits                   number of `claim_terms` found in the text (for claim rules)
+#   inside_badge               true = text sits on a compact badge shape
+#   kind_if_badge              kind to use when the text sits on a badge shape
+version: 1
+
+claim_terms:
+  - 'no added sugars?'
+  - 'sugar[- ]free'
+  - 'gmo[- ]free'
+  - 'non[- ]gmo'
+  - '\borganic\b'
+  - '\bvegan\b'
+  - '\bvegetarian'
+  - 'gluten[- ]free'
+  - 'oven[- ]baked'
+  - 'high[- ]fib(re|er)'
+  - 'whole ?grain'
+  - 'no artificial'
+  - 'dairy[- ]free'
+  - 'nut[- ]free'
+  - '\bkosher\b'
+  - '\bhalal\b'
+  - 'fair ?trade'
+  - 'low[- ]fat'
+  - 'high[- ]protein'
+
+rules:
+  - {id: ingredients.prefix, kind: ingredients, text: '^ingredients?\s*:'}
+  - {id: allergen.prefix, kind: allergen, text: '^(allergens?( information| advice)?\s*:|contains\s*:|may contain\b)'}
+  - {id: dietary.prefix, kind: dietary, text: '^dietary( information)?\s*:'}
+  - {id: manufacturer.prefix, kind: manufacturer, text: '^(produced|manufactured|made|packed|distributed|imported|bottled)( exclusively)? (by|for)\b'}
+  - {id: storage.phrase, kind: storage, text: '^(store|keep|refrigerate)\b.*\b(cool|dry|refrigerat|freez|frozen|room temperature|once opened|sunlight)'}
+  - id: net_qty.statement
+    kind: net_qty
+    text: '^(net\s*(wt|weight|contents|quantity)\.?\s*:?\s*)?\d+(\.\d+)?\s*(g|kg|mg|oz|lb|lbs|ml|l|fl\.?\s*oz)\b[^a-z]*((\(|/)\s*\d+(\.\d+)?\s*(g|kg|oz|lb|lbs|ml|l|fl\.?\s*oz)\b\)?)?$'
+  - {id: claim.badge, kind: claim_badge, min_hits: 1, max_words: 5, inside_badge: true}
+  - {id: claim.short, kind: claim_text, min_hits: 1, max_words: 5}
+  - {id: claim.statement, kind: claim_text, min_hits: 2, max_words: 40}
+  - id: marketing.display_sentence
+    kind: marketing_copy
+    # a short display-size sentence (headline type, ends like a sentence) is marketing copy
+    text: '[.!?]$'
+    min_words: 4
+    max_words: 30
+    min_font_ratio: 1.5

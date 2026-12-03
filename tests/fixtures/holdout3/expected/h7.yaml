@@ -1,0 +1,9 @@
+rows:
+  - {element: "Manufacturer", new: "14 Harbour Road"}
+must_ask: []
+forbidden:
+  - {element: "Ingredients"}
+  - {element: "Net quantity"}
+  - {element: "Barcode"}
+  - {element: "Claim"}
+  - {element: "Marketing copy"}

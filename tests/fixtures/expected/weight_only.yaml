@@ -1,0 +1,23 @@
+needs_human_review: true
+change_kinds: [net_quantity]
+# proposal = the row's new value plus the defaults of its questions.
+# proposal_grams_of_oz: a number in the proposal must equal calculators.oz_to_g(value), at its own rounding.
+rows:
+  - {element: "Net quantity statement", current: "480", new: "TBD", proposal: ["14"], proposal_grams_of_oz: 14}
+  - {element: "Net quantity on principal display panel", proposal: ["14"], proposal_grams_of_oz: 14}
+  - {element: "Servings per container", new: "TBD"}
+  - {element: "Content sheet: net quantity", proposal: ["14"], proposal_grams_of_oz: 14}
+  - {element: "Content sheet: BPN"}
+  - {element: "Content sheet: Portions Selected"}
+  - {element: "Carton dieline"}
+must_ask: [serving_size_g, carton]
+forbidden:
+  - {element: "Ingredients"}
+  - {element: "Content sheet: ingredient list"}
+  - {element: "Content sheet: nutritive sweetener"}
+  - {element: "Claim"}
+  - {element: "Marketing copy"}
+  - {element: "Content sheet: marketing copy"}
+  - {element: "Barcode"}
+  - {element: "Nutrition Facts values"}
+  - {element: "Allergen statement"}

@@ -1,0 +1,1 @@
+{"model": "gemini-3.8-flash", "prompt_version": "parse_email.v1", "response": "{\"changes\":[{\"kind\":\"ingredient_replace\",\"target\":null,\"old_value\":\"pumpkin seeds\",\"new_value\":\"hazelnuts\",\"email_quote\":\"please swap the pumpkin seeds for hazelnuts in the recipe from the next batch\"}]}"}

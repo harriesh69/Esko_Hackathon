@@ -1,0 +1,72 @@
+# From Harriesh's phase-8 add-on. Net quantity citation corrected from 101.105(i) (exempt foods) to 101.7(i).
+# Minimum type-size legibility rules for packaging copy-fit checks.
+# All regulatory entries remain `verified: false` until checked against official eCFR text.
+# Note: 1 inch = 72 pt (so 1/16 in = 4.5 pt, 1/8 in = 9.0 pt, 3/16 in = 13.5 pt).
+
+default_min_font_pt: 6.0
+
+element_rules:
+  ingredients:
+    min_font_pt: 4.5
+    min_height_in: "1/16"
+    rule_ref: "21 CFR 101.2(c)"
+    verified: false
+    notes: "Mandatory information panel copy (ingredients, name/place of business) generally requires >= 1/16 in based on lowercase 'o'."
+
+  allergen:
+    min_font_pt: 4.5
+    min_height_in: "1/16"
+    rule_ref: "21 CFR 101.2(c)"
+    verified: false
+    notes: "Contains statement must be no smaller than the type size used for the list of ingredients (FALCPA / 21 USC 343(w))."
+
+  manufacturer:
+    min_font_pt: 4.5
+    min_height_in: "1/16"
+    rule_ref: "21 CFR 101.2(c)"
+    verified: false
+    notes: "Name and place of business of manufacturer, packer, or distributor."
+
+  nutrition_panel_us:
+    min_font_pt: 6.0
+    min_height_in: "varies"
+    rule_ref: "21 CFR 101.9(d)"
+    verified: false
+    notes: "Standard US Nutrition Facts uses >= 8 pt for most nutrients and >= 6 pt minimum for footnotes/small packages."
+
+  marketing_copy:
+    min_font_pt: 6.0
+    min_height_in: null
+    rule_ref: "INTERNAL_DESIGN_GUIDELINE"
+    verified: false
+    notes: "Print legibility floor for non-regulatory brand/marketing copy."
+
+  claim_badge:
+    min_font_pt: 6.0
+    min_height_in: null
+    rule_ref: "21 CFR 101.13"
+    verified: false
+    notes: "Nutrient content claims have relative type-size caps vs. statement of identity; 6 pt used as print legibility floor."
+
+# Net quantity of contents minimum type height depends on Principal Display Panel (PDP) area.
+# 21 CFR 101.7(i) sets the height of the letters, not the font size; using the height as the point size
+# under-states the size needed (cap height is smaller than the em), so these floors are lenient.
+net_qty_by_pdp_sq_in:
+  rule_ref: "21 CFR 101.7(i)"
+  verified: false
+  tiers:
+    - max_pdp_sq_in: 5.0
+      min_font_pt: 4.5
+      min_height_in: "1/16"
+    - max_pdp_sq_in: 25.0
+      min_font_pt: 9.0
+      min_height_in: "1/8"
+    - max_pdp_sq_in: 100.0
+      min_font_pt: 13.5
+      min_height_in: "3/16"
+    - max_pdp_sq_in: 400.0
+      min_font_pt: 18.0
+      min_height_in: "1/4"
+    - max_pdp_sq_in: null
+      min_font_pt: 36.0
+      min_height_in: "1/2"
